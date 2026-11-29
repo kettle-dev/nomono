@@ -3,8 +3,17 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        66,
-        103
+        86,
+        123
+      ]
+    }
+  ],
+  "- code and tests (1)\n- dependencies (2)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        30,
+        91
       ]
     }
   ],
@@ -12,8 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        90,
-        169
+        110,
+        189
       ]
     }
   ],
@@ -21,8 +30,17 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        67,
-        104
+        87,
+        124
+      ]
+    }
+  ],
+  "- dependencies (2)\n- documentation (1)": [
+    {
+      "file": "CHANGELOG.md",
+      "lines": [
+        31,
+        92
       ]
     }
   ],
@@ -30,9 +48,10 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        91,
-        110,
-        170
+        32,
+        111,
+        130,
+        190
       ]
     }
   ],
@@ -40,8 +59,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        73,
-        189
+        93,
+        209
       ]
     }
   ],
@@ -49,8 +68,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        74,
-        190
+        94,
+        210
       ]
     }
   ],
@@ -67,8 +86,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        35,
-        153
+        45,
+        163
       ]
     }
   ],
@@ -76,8 +95,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        108,
-        117
+        118,
+        127
       ]
     }
   ],
@@ -85,9 +104,9 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        126,
-        135,
-        144
+        136,
+        145,
+        154
       ]
     }
   ],
@@ -95,10 +114,10 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        101,
         111,
-        120,
-        129
+        121,
+        130,
+        139
       ]
     }
   ],
@@ -115,9 +134,9 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        112,
-        121,
-        130
+        122,
+        131,
+        140
       ]
     }
   ],
@@ -125,8 +144,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        33,
-        151
+        43,
+        161
       ]
     }
   ],
@@ -134,8 +153,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        30,
-        148
+        35,
+        158
       ]
     }
   ],
@@ -143,8 +162,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        36,
-        154
+        46,
+        164
       ]
     }
   ],
@@ -152,8 +171,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        37,
-        155
+        47,
+        165
       ]
     }
   ],
@@ -161,8 +180,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        34,
-        152
+        44,
+        162
       ]
     }
   ],
@@ -170,8 +189,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        38,
-        156
+        48,
+        166
       ]
     }
   ],
@@ -188,9 +207,9 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        105,
-        114,
-        123
+        115,
+        124,
+        133
       ]
     }
   ],
@@ -198,8 +217,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        132,
-        141
+        142,
+        151
       ]
     }
   ],
@@ -207,9 +226,9 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        104,
-        113,
-        122
+        114,
+        123,
+        132
       ]
     }
   ],
@@ -217,8 +236,8 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        131,
-        140
+        141,
+        150
       ]
     }
   ],
@@ -235,11 +254,11 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        107,
-        116,
-        125,
-        134,
-        143
+        117,
+        126,
+        135,
+        144,
+        153
       ]
     }
   ],
@@ -247,11 +266,11 @@
     {
       "file": "gemfiles/modular/style_local.gemfile",
       "lines": [
-        106,
-        115,
-        124,
-        133,
-        142
+        116,
+        125,
+        134,
+        143,
+        152
       ]
     }
   ]
