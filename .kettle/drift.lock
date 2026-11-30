@@ -82,115 +82,12 @@
       ]
     }
   ],
-  "Gem::Specification.find_all_by_name(\"nomono\").any? { |spec| spec.version == nomono_locked_spec.version }\nnomono_locked = nomono_locked_spec &&": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        45,
-        163
-      ]
-    }
-  ],
-  "debug_env: \"RUBOCOP_LTS_DEBUG\",\nroot: [\"src\", \"my\", \"rubocop-lts\"]": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        118,
-        127
-      ]
-    }
-  ],
-  "debug_env: \"RUBOCOP_LTS_DEBUG\",\nroot: [\"src\", \"rubocop-lts\"]": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        136,
-        145,
-        154
-      ]
-    }
-  ],
-  "eval_nomono_gems(\ngems: local_gems_to_eval,": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        111,
-        121,
-        130,
-        139
-      ]
-    }
-  ],
   "exec_cmd: \"kettle-test\"\nrubygems: latest": [
     {
       "file": ".github/workflows/current.yml",
       "lines": [
         44,
         50
-      ]
-    }
-  ],
-  "gems: local_gems_to_eval,\nprefix: \"RUBOCOP_LTS\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        122,
-        131,
-        140
-      ]
-    }
-  ],
-  "if !nomono_already_activated || !nomono_requirement.satisfied_by?(nomono_already_activated.version)\nnomono_locked_installed = nomono_locked_spec &&": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        43,
-        161
-      ]
-    }
-  ],
-  "if nomono_local_loader && File.file?(\"#{nomono_local_loader}.rb\")\nrequire nomono_local_loader": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        35,
-        158
-      ]
-    }
-  ],
-  "nomono_locked = nomono_locked_spec &&\nnomono_locked_installed &&": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        46,
-        164
-      ]
-    }
-  ],
-  "nomono_locked_installed &&\nnomono_requirement.satisfied_by?(nomono_locked_spec.version)": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        47,
-        165
-      ]
-    }
-  ],
-  "nomono_locked_installed = nomono_locked_spec &&\nGem::Specification.find_all_by_name(\"nomono\").any? { |spec| spec.version == nomono_locked_spec.version }": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        44,
-        162
-      ]
-    }
-  ],
-  "nomono_requirement.satisfied_by?(nomono_locked_spec.version)\nnomono_activation_requirements = [\"= #{nomono_locked_spec.version}\"] if nomono_locked": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        48,
-        166
       ]
     }
   ],
@@ -203,74 +100,12 @@
       ]
     }
   ],
-  "path_env: \"RUBOCOP_LTS_DEV\",\nvendored_gems_env: \"VENDORED_GEMS\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        115,
-        124,
-        133
-      ]
-    }
-  ],
-  "path_env: \"RUBOCOP_LTS_LOCAL\",\nvendored_gems_env: \"VENDORED_GEMS\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        142,
-        151
-      ]
-    }
-  ],
-  "prefix: \"RUBOCOP_LTS\",\npath_env: \"RUBOCOP_LTS_DEV\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        114,
-        123,
-        132
-      ]
-    }
-  ],
-  "prefix: \"RUBOCOP_LTS\",\npath_env: \"RUBOCOP_LTS_LOCAL\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        141,
-        150
-      ]
-    }
-  ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
       "file": ".github/workflows/current.yml",
       "lines": [
         103,
         127
-      ]
-    }
-  ],
-  "vendor_gem_dir_env: \"VENDOR_GEM_DIR\",\ndebug_env: \"RUBOCOP_LTS_DEBUG\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        117,
-        126,
-        135,
-        144,
-        153
-      ]
-    }
-  ],
-  "vendored_gems_env: \"VENDORED_GEMS\",\nvendor_gem_dir_env: \"VENDOR_GEM_DIR\",": [
-    {
-      "file": "gemfiles/modular/style_local.gemfile",
-      "lines": [
-        116,
-        125,
-        134,
-        143,
-        152
       ]
     }
   ]
