@@ -32,6 +32,9 @@ module Nomono
     private_constant :LocalDeclarations
 
     def nomono_gems(gems:, **opts)
+      # Relative paths are resolved by Bundler against the evaluating
+      # gemfile's directory (modular gemfiles evaluate from their own dir).
+      opts = {relative_to: gemfile_root}.merge(opts) if !opts.key?(:relative_to) && respond_to?(:gemfile_root, true)
       Nomono.resolver.gems(gems: gems, **opts)
     end
 

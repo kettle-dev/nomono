@@ -124,6 +124,55 @@ RSpec.describe Nomono::Resolver do
       ).to eq("kettle-dev" => "/workspace/my/kettle-dev")
     end
 
+    it "returns paths relative to relative_to when relative paths are requested" do
+      env["KETTLE_DEV_DEV"] = "/home/test/src/my/gems"
+
+      expect(
+        resolver.gems(gems: %w[kettle-dev kettle-dev-tools], prefix: "KETTLE_DEV", relative_paths: true, relative_to: "/home/test/src/my/gems/kettle-dev")
+      ).to eq("kettle-dev" => ".", "kettle-dev-tools" => "../kettle-dev-tools")
+    end
+
+    it "enables relative paths from family env configuration" do
+      env["KETTLE_DEV_DEV"] = "/home/test/src/my/gems"
+      env["KETTLE_DEV_RELATIVE_PATHS"] = "true"
+
+      expect(
+        resolver.gems(gems: %w[kettle-test], prefix: "KETTLE_DEV", relative_to: "/home/test/src/my/gems/kettle-dev/gemfiles/modular")
+      ).to eq("kettle-test" => "../../../kettle-test")
+    end
+
+    it "enables relative paths from the global env fallback" do
+      env["KETTLE_DEV_DEV"] = "/home/test/src/my/gems"
+      env["NOMONO_RELATIVE_PATHS"] = "yes"
+
+      expect(
+        resolver.gems(gems: %w[kettle-test], prefix: "KETTLE_DEV", relative_to: "/home/test/src/my/gems/kettle-dev")
+      ).to eq("kettle-test" => "../kettle-test")
+    end
+
+    it "keeps absolute paths when relative paths are not requested or there is no base" do
+      env["KETTLE_DEV_DEV"] = "/home/test/src/my/gems"
+
+      expect(resolver.gems(gems: %w[kettle-test], prefix: "KETTLE_DEV", relative_to: "/home/test/src/my/gems/kettle-dev"))
+        .to eq("kettle-test" => "/home/test/src/my/gems/kettle-test")
+      expect(resolver.gems(gems: %w[kettle-test], prefix: "KETTLE_DEV", relative_paths: true))
+        .to eq("kettle-test" => "/home/test/src/my/gems/kettle-test")
+    end
+
+    it "relativizes real paths so equivalent spellings do not produce a wrong relative path" do
+      env["KETTLE_DEV_DEV"] = "/home/test/src/my/gems"
+      allow(File).to receive(:exist?).and_call_original
+      allow(File).to receive(:exist?).with("/home/test/src/my/gems/kettle-test").and_return(true)
+      allow(File).to receive(:exist?).with("/var/home/test/src/my/gems/kettle-dev").and_return(true)
+      allow(File).to receive(:realpath).and_call_original
+      allow(File).to receive(:realpath).with("/home/test/src/my/gems/kettle-test").and_return("/var/home/test/src/my/gems/kettle-test")
+      allow(File).to receive(:realpath).with("/var/home/test/src/my/gems/kettle-dev").and_return("/var/home/test/src/my/gems/kettle-dev")
+
+      expect(
+        resolver.gems(gems: %w[kettle-test], prefix: "KETTLE_DEV", relative_paths: true, relative_to: "/var/home/test/src/my/gems/kettle-dev")
+      ).to eq("kettle-test" => "../kettle-test")
+    end
+
     it "normalizes configured path aliases before returning gem paths" do
       env["KETTLE_DEV_DEV"] = "/var/home/test/src/my"
       allow(File).to receive(:realpath).and_call_original

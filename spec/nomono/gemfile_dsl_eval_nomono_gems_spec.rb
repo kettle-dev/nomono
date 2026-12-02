@@ -63,6 +63,28 @@ RSpec.describe Nomono::GemfileDsl, "#eval_nomono_gems" do
     expect(dependency.source.specs.find { |spec| spec.name == "sibling" }.version.to_s).to eq("7.1.14")
   end
 
+  it "declares a Gemfile-relative path source that locks relative to the bundle root when relative paths are enabled" do
+    dsl = evaluate(<<~RUBY)
+      gemspec
+      eval_nomono_gems gems: ["sibling"], path_env: "FAMILY_DEV", relative_paths: true
+    RUBY
+
+    source = dsl.dependencies.find { |item| item.name == "sibling" }.source
+    expect(source.path.to_s).to eq("sibling")
+    expect(source.expanded_original_path.to_s).to eq(File.realpath(@sibling))
+    expect(source.specs.find { |spec| spec.name == "sibling" }.version.to_s).to eq("7.1.14")
+  end
+
+  it "resolves relative paths against a modular gemfile's own directory" do
+    modular = File.join(@root, "gemfiles", "modular")
+    FileUtils.mkdir_p(modular)
+    File.write(File.join(modular, "local.gemfile"), %(eval_nomono_gems gems: ["sibling"], path_env: "FAMILY_DEV", relative_paths: true\n))
+    dsl = evaluate(%(gemspec\neval_gemfile "gemfiles/modular/local.gemfile"\n))
+
+    source = dsl.dependencies.find { |item| item.name == "sibling" }.source
+    expect(source.expanded_original_path.to_s).to eq(File.realpath(@sibling))
+  end
+
   it "declares the supplied fact requirement on a local path source" do
     dsl = evaluate(<<~RUBY)
       gemspec

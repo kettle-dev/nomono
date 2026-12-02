@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "pathname"
+
 module Nomono
   class Resolver
     VALIDATOR = /^[a-z0-9][a-z0-9\-_]*$/
@@ -12,7 +14,8 @@ module Nomono
     end
 
     def gems(gems:, prefix: "NOMONO_GEMS", allowlist: gems, path_env: nil, vendored_gems_env: nil, vendor_gem_dir_env: nil,
-      debug_env: nil, path_aliases: nil, path_aliases_env: nil, subdirs: nil, root: ["src", "my"], strict: true, **_options)
+      debug_env: nil, path_aliases: nil, path_aliases_env: nil, subdirs: nil, root: ["src", "my"], strict: true,
+      relative_paths: nil, relative_paths_env: nil, relative_to: nil, **_options)
       requested = normalize_gems(gems)
       allowed = normalize_gems(allowlist)
       requested.each { |gem_name| validate_gem_name!(gem_name, allowed, strict: strict) }
@@ -33,6 +36,10 @@ module Nomono
       gem_paths = requested.each_with_object({}) do |gem_name, memo|
         base = vendored.include?(gem_name) ? vendor_dir : dev_root
         memo[gem_name] = normalize_path_alias(File.join(base, gem_subdirs.fetch(gem_name, gem_name)), aliases)
+      end
+      relative = relative_paths.nil? ? fetch_with_fallback(relative_paths_env || "#{prefix}_RELATIVE_PATHS", "false", "NOMONO_RELATIVE_PATHS") : relative_paths
+      if relative_to && true_value?(relative)
+        gem_paths = gem_paths.transform_values { |gem_path| relative_path(gem_path, relative_to) }
       end
 
       debug_key = debug_env || "#{prefix}_DEBUG"
@@ -157,6 +164,22 @@ module Nomono
         return "#{canonical}#{path.delete_prefix(source)}"
       end
 
+      path
+    end
+
+    # Bundler keeps a relative `path:` as given and locks it relative to the
+    # Gemfile, so the lockfile no longer depends on where the checkout lives.
+    # An absolute `path:` is relativized only when its string starts with the
+    # Gemfile directory, so `gems/foo` locks `gems/foo-bar` as `../foo-bar`
+    # but `gems/baz` as an absolute path, and a checkout elsewhere (e.g. a git
+    # worktree) flips the form. Real paths keep equivalent spellings such as
+    # `/home` and `/var/home` from yielding a wrong lexical relative path.
+    def relative_path(path, base)
+      target = File.exist?(path) ? File.realpath(path) : File.expand_path(path)
+      from = File.exist?(base.to_s) ? File.realpath(base.to_s) : File.expand_path(base.to_s)
+      Pathname.new(target).relative_path_from(Pathname.new(from)).to_s
+    rescue ArgumentError
+      # Different filesystem roots (e.g. Windows drives) have no relative form.
       path
     end
 

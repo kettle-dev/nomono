@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- Opt-in relative local gem paths (relative_paths: true, <PREFIX>_RELATIVE_PATHS, or NOMONO_RELATIVE_PATHS) so Gemfile.lock PATH remotes are stable across checkout locations and machines
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 12 project files since the last release:
