@@ -67,18 +67,13 @@
 
 <p><code>if ci_badges.map(&amp;:color).detect { it != "green"}</code> ☝️ <a href="https://discord.gg/3qme4XHNKN">let me know on Discord</a> or <a href="https://www.rubyforum.org/tag/kettle-dev">RubyForum</a>, as I may have missed the notification.</p>
 
-<hr>
-
 <p><code>if ci_badges.map(&amp;:color).all? { it == "green"}</code> 👇️ send money so I can do more of this. FLOSS maintenance is now my full-time job.</p>
 
 <p><a href="https://opencollective.com/kettle-dev#backer"><img src="https://opencollective.com/kettle-dev/backers/badge.svg?style=flat" alt="OpenCollective Backers"></a> <a href="https://opencollective.com/kettle-dev#sponsor"><img src="https://opencollective.com/kettle-dev/sponsors/badge.svg?style=flat" alt="OpenCollective Sponsors"></a> <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling.svg?style=social&amp;logo=github" alt="Sponsor Me on Github"></a> <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?logo=liberapay&amp;color=a51611&amp;style=flat" alt="Liberapay Goal Progress"></a> <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=flat&amp;logo=paypal" alt="Donate on PayPal"></a> <a href="https://www.buymeacoffee.com/pboling"><img src="https://img.shields.io/badge/buy_me_a_coffee-%E2%9C%93-a51611.svg?style=flat" alt="Buy me a coffee"></a> <a href="https://ko-fi.com/pboling"><img src="https://img.shields.io/badge/ko--fi-%E2%9C%93-a51611.svg?style=flat" alt="Donate at ko-fi.com"></a></p>
 
-<details>
-  <summary>👣 How will this project approach the September 2025 hostile takeover of RubyGems? 🚑️</summary>
-
-  <p>I’ve summarized my thoughts in <a href="https://dev.to/galtzo/hostile-takeover-of-rubygems-my-thoughts-5hlo">this blog post</a>.</p>
-
-</details>
+<!-- kettle-sponsors:shields:start -->
+<p><a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/github.svg" alt="services: GitHub"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/healthsherpa.svg" alt="sponsor: HealthSherpa"></a> <a href="#corporate-sponsorship"><img src="https://logos.galtzo.com/assets/images/sponsors/shield/microsoft.svg" alt="compute: Microsoft"></a><br>
+<!-- kettle-sponsors:shields:end --></p>
 
 <h2 id="-synopsis--">🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"></a>
 </h2>
@@ -124,6 +119,146 @@ repeating a version requirement does not reconcile different direct sources.</p>
 <p>Use <code>require "nomono"</code> for the runtime resolver API.<br>
 Use <code>require "nomono/bundler"</code> from Gemfiles or modular Gemfiles; this is the explicit hook that installs the Gemfile macros into <code>Bundler::Dsl</code>.</p>
 
+<h2 id="-installation">✨ Installation</h2>
+
+<p>Install the gem and add to the application’s Gemfile by executing:</p>
+
+<pre class="code language-console"><code class="language-console">bundle add nomono
+</code></pre>
+
+<p>If bundler is not being used to manage dependencies, install the gem by executing:</p>
+
+<pre class="code language-console"><code class="language-console">gem install nomono
+</code></pre>
+
+<h2 id="️-configuration">⚙️ Configuration</h2>
+
+<p>Nomono has an <em>environment contract</em>. By default (<code>prefix: "NOMONO_GEMS"</code>):</p>
+
+<ul>
+  <li>
+<code>NOMONO_GEMS_DEV</code> controls local-path mode — <strong>tri-state</strong>:
+    <ul>
+      <li>
+<code>false</code> / <code>0</code> / <code>no</code> / <code>off</code> (or unset) — no local gems; released gems are used (CI default)</li>
+      <li>
+<code>true</code> / <code>1</code> / <code>yes</code> / <code>on</code> — workspace root is <code>$HOME/src/kettle-dev</code>
+</li>
+      <li>Any other value — treated as an explicit workspace root path (<code>/absolute/path</code> used as-is; relative path prepended with <code>$HOME</code>)</li>
+    </ul>
+  </li>
+  <li>
+<code>NOMONO_GEMS_VENDORED_GEMS</code> (or legacy <code>VENDORED_GEMS</code>) is a comma-delimited list of gem names resolved from a vendor directory. This is <strong>independent</strong> of <code>NOMONO_GEMS_DEV</code> — it applies when you have vendored copies of specific gems that should override both the workspace and released versions.</li>
+  <li>
+<code>NOMONO_GEMS_VENDOR_GEM_DIR</code> (or legacy <code>VENDOR_GEM_DIR</code>) is the base path of the vendor directory used for gems listed in <code>NOMONO_GEMS_VENDORED_GEMS</code>. Defaults to <code>$workspace_root/vendor</code>. This is <strong>not</strong> an alternative form of the workspace root — it only affects vendored gems.</li>
+  <li>
+<code>NOMONO_GEMS_PATH_ALIASES</code> (or global fallback <code>NOMONO_PATH_ALIASES</code>) is a comma-delimited list of <code>source=canonical</code> absolute path aliases. Each pair must resolve to the same real directory. Matching local gem paths are rewritten to the canonical spelling before Bundler receives them, preventing <code>Gemfile.lock</code> churn from equivalent paths such as <code>/var/home/...</code> and <code>/home/...</code>.</li>
+  <li>
+<code>NOMONO_GEMS_RELATIVE_PATHS</code> (or global fallback <code>NOMONO_RELATIVE_PATHS</code>, or the <code>relative_paths: true</code> keyword) hands Bundler local gem paths relative to the evaluating Gemfile’s directory. Bundler then locks every local remote relative to the bundle root (<code>../sibling</code>), so <code>Gemfile.lock</code> is identical in every checkout location (including git worktrees) and on every machine. With absolute paths Bundler relativizes a remote only when its path string starts with the Gemfile directory, so <code>gems/foo</code> locks <code>gems/foo-bar</code> as <code>../foo-bar</code> but other siblings as absolute paths.</li>
+  <li>The <code>subdirs:</code> option maps gem names to relative paths within the selected workspace or vendor directory. Use it when a gem’s source is nested inside a repository; paths must be relative and cannot contain <code>..</code>.</li>
+  <li>
+<code>NOMONO_GEMS_DEBUG</code> enables debug output from nomono.</li>
+</ul>
+
+<h3 id="examples">Examples</h3>
+
+<p>For example, in the <code>kettle-dev</code> family of gems, which nomono is a part of, the parameters used are <code>prefix: "KETTLE_DEV"</code>, <code>path_env: "KETTLE_DEV_DEV"</code>.<br>
+This means that the following is true:</p>
+
+<ul>
+  <li>
+<code>KETTLE_DEV_DEV=false</code> (or unset) — released gems from configured gem server (CI / single-gem development default)</li>
+  <li>
+<code>KETTLE_DEV_DEV=true</code> — local sibling gems from <code>$HOME/src/kettle-dev/&lt;gem&gt;</code> (recommended for full-workspace development)</li>
+  <li>
+<code>KETTLE_DEV_DEV=/custom/path</code> — local sibling gems from <code>/custom/path/&lt;gem&gt;</code> (non-standard workspace layout only)</li>
+</ul>
+
+<p>You can override the env variable names via options. Here is an example for use with rubocop-lts gems:</p>
+
+<pre class="code language-ruby"><code class="language-ruby">nomono_gems(
+  gems: %w[rubocop-lts rubocop-ruby3_2],
+  prefix: &quot;RUBOCOP_LTS&quot;,
+  path_env: &quot;RUBOCOP_LTS_LOCAL&quot;,
+  vendored_gems_env: &quot;VENDORED_GEMS&quot;,
+  vendor_gem_dir_env: &quot;VENDOR_GEM_DIR&quot;,
+  debug_env: &quot;RUBOCOP_LTS_DEBUG&quot;
+)
+</code></pre>
+
+<h2 id="-basic-usage">🔧 Basic Usage</h2>
+
+<p>In a Gemfile or modular Gemfile, keep released dependencies on the normal<br>
+Bundler path when local sibling paths are disabled, and load a local override<br>
+when they are enabled:</p>
+
+<pre class="code language-ruby"><code class="language-ruby">source &quot;https://gem.coop&quot;
+
+if ENV.fetch(&quot;KETTLE_DEV_DEV&quot;, &quot;false&quot;).casecmp(&quot;false&quot;).zero?
+  gem &quot;kettle-dev&quot;, &quot;~&gt; 2.2&quot;, &quot;&gt;= 2.2.15&quot;
+  gem &quot;kettle-test&quot;, &quot;~&gt; 2.0&quot;, &quot;&gt;= 2.0.6&quot;
+  gem &quot;kettle-soup-cover&quot;, &quot;~&gt; 3.0&quot;, &quot;&gt;= 3.0.1&quot;
+else
+  eval_gemfile &quot;gemfiles/modular/local.gemfile&quot;
+end
+</code></pre>
+
+<p>Then in <code>gemfiles/modular/local.gemfile</code>:</p>
+
+<pre class="code language-ruby"><code class="language-ruby">require &quot;nomono/bundler&quot;
+
+eval_nomono_gems(
+  gems: %w[kettle-dev kettle-test kettle-soup-cover],
+  prefix: &quot;KETTLE_DEV&quot;,
+  path_env: &quot;KETTLE_DEV_DEV&quot;,
+  path_aliases: {
+    &quot;/var/home/pboling&quot; =&gt; &quot;/home/pboling&quot;
+  },
+  vendored_gems_env: &quot;VENDORED_GEMS&quot;,
+  vendor_gem_dir_env: &quot;VENDOR_GEM_DIR&quot;,
+  debug_env: &quot;KETTLE_DEV_DEBUG&quot;
+)
+</code></pre>
+
+<p>For a gem stored in a subdirectory of its repository, map its name to that<br>
+relative path. Other gems keep the default <code>&lt;root&gt;/&lt;gem-name&gt;</code> layout:</p>
+
+<pre class="code language-ruby"><code class="language-ruby">eval_nomono_gems(
+  gems: %w[structuredmerge-core],
+  prefix: &quot;STRUCTUREDMERGE_CORE&quot;,
+  path_env: &quot;STRUCTUREDMERGE_CORE_DEV&quot;,
+  root: %w[src my structuredmerge structuredmerge],
+  subdirs: {&quot;structuredmerge-core&quot; =&gt; &quot;packages/ruby&quot;}
+)
+</code></pre>
+
+<p>This is the pattern generated by <code>kettle-jem</code>: the Gemfile remains readable,<br>
+and nomono owns the path normalization for sibling repositories. When<br>
+<code>KETTLE_DEV_DEV=false</code> or is unset, the modular local override is skipped and<br>
+Bundler resolves released gems normally.</p>
+
+<p><code>nomono</code> uses an explicit <code>require "nomono/bundler"</code> loader instead of the<br>
+Bundler plugin DSL. Bundler plugins are installed extensions for Bundler<br>
+commands, source handlers, and lifecycle hooks; <code>nomono</code> only needs to install<br>
+Gemfile macros while Bundler is evaluating a Gemfile. The root Gemfile should<br>
+declare the compatible <code>nomono</code> version, and modular local Gemfiles should fail<br>
+normally if that loader is unavailable or incompatible.</p>
+
+<p><code>nomono</code> also avoids RubyGems plugin autoload hooks for this path. Those hooks<br>
+are appropriate for gems that must globally patch RubyGems or Bundler before<br>
+dependency resolution can work. Local sibling overrides do not need cold-boot<br>
+global patches: the root Gemfile installs <code>nomono</code>, and the ENV-gated modular<br>
+Gemfile explicitly loads the macros only when it needs them.</p>
+
+<h2 id="-corporate-sponsorship">🏢 Corporate Sponsorship</h2>
+
+<!-- kettle-sponsors:cards:start -->
+<p><a href="https://github.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/github.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/github.svg" align="top" alt="Sponsor: GitHub - Copilot Max"></picture></a> <a href="https://healthsherpa.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/healthsherpa.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/healthsherpa.svg" align="top" alt="Sponsor: HealthSherpa - GitHub Sponsors"></picture></a> <a href="https://opensource.microsoft.com"><picture><source media="(max-width: 600px)" srcset="https://logos.galtzo.com/assets/images/sponsors/phone/microsoft.svg"></source><img src="https://logos.galtzo.com/assets/images/sponsors/microsoft.svg" align="top" alt="Sponsor: Microsoft - Azure compute resources"></picture></a><br>
+<!-- kettle-sponsors:cards:end --></p>
+
+<p><strong>If you’re working in a company that’s making significant use of kettle-dev tools we’d<br>
+appreciate it if you suggest to your company to become a kettle-dev sponsor.</strong></p>
+
 <h2 id="-info-you-can-shake-a-stick-at">💡 Info you can shake a stick at</h2>
 
 <table>
@@ -145,7 +280,7 @@ Use <code>require "nomono/bundler"</code> from Gemfiles or modular Gemfiles; thi
     <tr>
       <td>Works with Truffle Ruby</td>
       <td>
-<a href="https://github.com/kettle-dev/nomono/actions/workflows/truffleruby-24.2.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-24.2-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=pink" alt="Truffle Ruby 24.2 Compat"></a> <a href="https://github.com/kettle-dev/nomono/actions/workflows/truffleruby-25.0.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-25.0-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=pink" alt="Truffle Ruby 25.0 Compat"></a> <a href="https://github.com/kettle-dev/nomono/actions/workflows/truffleruby-33.0.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-33.0-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=pink" alt="Truffle Ruby 33.0 Compat"></a> <a href="https://github.com/kettle-dev/nomono/actions/workflows/truffle.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-current-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=green" alt="Truffle Ruby current Compat"></a>
+<a href="https://github.com/kettle-dev/nomono/actions/workflows/truffleruby-33.0.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-33.0-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=pink" alt="Truffle Ruby 33.0 Compat"></a> <a href="https://github.com/kettle-dev/nomono/actions/workflows/truffle.yml"><img src="https://img.shields.io/badge/Truffle_Ruby-current-34BCB1?style=for-the-badge&amp;logo=ruby&amp;logoColor=green" alt="Truffle Ruby current Compat"></a>
 </td>
     </tr>
     <tr>
@@ -169,7 +304,7 @@ Use <code>require "nomono/bundler"</code> from Gemfiles or modular Gemfiles; thi
     <tr>
       <td>Source</td>
       <td>
-<a href="https://gitlab.com/kettle-dev/nomono"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/nomono"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/nomono"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.206-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
+<a href="https://gitlab.com/kettle-dev/nomono"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/nomono"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/nomono"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.216-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
 </td>
     </tr>
     <tr>
@@ -211,7 +346,7 @@ Use <code>require "nomono/bundler"</code> from Gemfiles or modular Gemfiles; thi
 <p>The gem’s declared runtime compatibility floor is MRI Ruby 3.2.0+, with concordant releases of JRuby and TruffleRuby.<br>
 CI workflows and Appraisals are generated for MRI Ruby 3.2.0+.<br>
 The current MRI CI lane runs on Linux and macOS.<br>
-The test floor is configured by <code>ruby.test_minimum</code> in <code>.kettle-jem.yml</code>.<br>
+The test floor is configured by <code>ruby.test_minimum</code> in <code>.structuredmerge/kettle-jem.yml</code>.<br>
 When it is higher than the runtime floor, older runtime-compatible Rubies are<br>
 not covered by the generated CI or Appraisal matrix.</p>
 
@@ -334,6 +469,13 @@ not covered by the generated CI or Appraisal matrix.</p>
 
 </details>
 
+<details>
+  <summary>👣 How will this project approach the September 2025 hostile takeover of RubyGems? 🚑️</summary>
+
+  <p>I’ve summarized my thoughts in <a href="https://dev.to/galtzo/hostile-takeover-of-rubygems-my-thoughts-5hlo">this blog post</a>.</p>
+
+</details>
+
 <h3 id="enterprise-support">Enterprise Support</h3>
 
 <p>For enterprise support from the maintainer, use <a href="https://www.upwork.com/freelancers/~014942e9b056abdf86?mp_source=share">Upwork</a> or <a href="https://www.codementor.io/peterboling?utm_source=github&amp;utm_medium=button&amp;utm_term=peterboling&amp;utm_campaign=github">CodeMentor</a>.</p>
@@ -344,135 +486,6 @@ not covered by the generated CI or Appraisal matrix.</p>
   <li><a href="https://www.rubyforum.org/tag/kettle-dev"><img src="https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&amp;style=for-the-badge&amp;logo=discourse&amp;label=Ruby%20Users%20Forum" alt="Ruby Users Forum"></a></li>
   <li><a href="https://discord.gg/3qme4XHNKN"><img src="https://img.shields.io/discord/1373797679469170758?style=for-the-badge&amp;logo=discord" alt="Live Chat on Discord"></a></li>
 </ul>
-
-<h2 id="-installation">✨ Installation</h2>
-
-<p>Install the gem and add to the application’s Gemfile by executing:</p>
-
-<pre class="code language-console"><code class="language-console">bundle add nomono
-</code></pre>
-
-<p>If bundler is not being used to manage dependencies, install the gem by executing:</p>
-
-<pre class="code language-console"><code class="language-console">gem install nomono
-</code></pre>
-
-<h2 id="️-configuration">⚙️ Configuration</h2>
-
-<p>Nomono has an <em>environment contract</em>. By default (<code>prefix: "NOMONO_GEMS"</code>):</p>
-
-<ul>
-  <li>
-<code>NOMONO_GEMS_DEV</code> controls local-path mode — <strong>tri-state</strong>:
-    <ul>
-      <li>
-<code>false</code> / <code>0</code> / <code>no</code> / <code>off</code> (or unset) — no local gems; released gems are used (CI default)</li>
-      <li>
-<code>true</code> / <code>1</code> / <code>yes</code> / <code>on</code> — workspace root is <code>$HOME/src/kettle-dev</code>
-</li>
-      <li>Any other value — treated as an explicit workspace root path (<code>/absolute/path</code> used as-is; relative path prepended with <code>$HOME</code>)</li>
-    </ul>
-  </li>
-  <li>
-<code>NOMONO_GEMS_VENDORED_GEMS</code> (or legacy <code>VENDORED_GEMS</code>) is a comma-delimited list of gem names resolved from a vendor directory. This is <strong>independent</strong> of <code>NOMONO_GEMS_DEV</code> — it applies when you have vendored copies of specific gems that should override both the workspace and released versions.</li>
-  <li>
-<code>NOMONO_GEMS_VENDOR_GEM_DIR</code> (or legacy <code>VENDOR_GEM_DIR</code>) is the base path of the vendor directory used for gems listed in <code>NOMONO_GEMS_VENDORED_GEMS</code>. Defaults to <code>$workspace_root/vendor</code>. This is <strong>not</strong> an alternative form of the workspace root — it only affects vendored gems.</li>
-  <li>
-<code>NOMONO_GEMS_PATH_ALIASES</code> (or global fallback <code>NOMONO_PATH_ALIASES</code>) is a comma-delimited list of <code>source=canonical</code> absolute path aliases. Each pair must resolve to the same real directory. Matching local gem paths are rewritten to the canonical spelling before Bundler receives them, preventing <code>Gemfile.lock</code> churn from equivalent paths such as <code>/var/home/...</code> and <code>/home/...</code>.</li>
-  <li>The <code>subdirs:</code> option maps gem names to relative paths within the selected workspace or vendor directory. Use it when a gem’s source is nested inside a repository; paths must be relative and cannot contain <code>..</code>.</li>
-  <li>
-<code>NOMONO_GEMS_DEBUG</code> enables debug output from nomono.</li>
-</ul>
-
-<h3 id="examples">Examples</h3>
-
-<p>For example, in the <code>kettle-dev</code> family of gems, which nomono is a part of, the parameters used are <code>prefix: "KETTLE_DEV"</code>, <code>path_env: "KETTLE_DEV_DEV"</code>.<br>
-This means that the following is true:</p>
-
-<ul>
-  <li>
-<code>KETTLE_DEV_DEV=false</code> (or unset) — released gems from configured gem server (CI / single-gem development default)</li>
-  <li>
-<code>KETTLE_DEV_DEV=true</code> — local sibling gems from <code>$HOME/src/kettle-dev/&lt;gem&gt;</code> (recommended for full-workspace development)</li>
-  <li>
-<code>KETTLE_DEV_DEV=/custom/path</code> — local sibling gems from <code>/custom/path/&lt;gem&gt;</code> (non-standard workspace layout only)</li>
-</ul>
-
-<p>You can override the env variable names via options. Here is an example for use with rubocop-lts gems:</p>
-
-<pre class="code language-ruby"><code class="language-ruby">nomono_gems(
-  gems: %w[rubocop-lts rubocop-ruby3_2],
-  prefix: &quot;RUBOCOP_LTS&quot;,
-  path_env: &quot;RUBOCOP_LTS_LOCAL&quot;,
-  vendored_gems_env: &quot;VENDORED_GEMS&quot;,
-  vendor_gem_dir_env: &quot;VENDOR_GEM_DIR&quot;,
-  debug_env: &quot;RUBOCOP_LTS_DEBUG&quot;
-)
-</code></pre>
-
-<h2 id="-basic-usage">🔧 Basic Usage</h2>
-
-<p>In a Gemfile or modular Gemfile, keep released dependencies on the normal<br>
-Bundler path when local sibling paths are disabled, and load a local override<br>
-when they are enabled:</p>
-
-<pre class="code language-ruby"><code class="language-ruby">source &quot;https://gem.coop&quot;
-
-if ENV.fetch(&quot;KETTLE_DEV_DEV&quot;, &quot;false&quot;).casecmp(&quot;false&quot;).zero?
-  gem &quot;kettle-dev&quot;, &quot;~&gt; 2.2&quot;, &quot;&gt;= 2.2.15&quot;
-  gem &quot;kettle-test&quot;, &quot;~&gt; 2.0&quot;, &quot;&gt;= 2.0.6&quot;
-  gem &quot;kettle-soup-cover&quot;, &quot;~&gt; 3.0&quot;, &quot;&gt;= 3.0.1&quot;
-else
-  eval_gemfile &quot;gemfiles/modular/local.gemfile&quot;
-end
-</code></pre>
-
-<p>Then in <code>gemfiles/modular/local.gemfile</code>:</p>
-
-<pre class="code language-ruby"><code class="language-ruby">require &quot;nomono/bundler&quot;
-
-eval_nomono_gems(
-  gems: %w[kettle-dev kettle-test kettle-soup-cover],
-  prefix: &quot;KETTLE_DEV&quot;,
-  path_env: &quot;KETTLE_DEV_DEV&quot;,
-  path_aliases: {
-    &quot;/var/home/pboling&quot; =&gt; &quot;/home/pboling&quot;
-  },
-  vendored_gems_env: &quot;VENDORED_GEMS&quot;,
-  vendor_gem_dir_env: &quot;VENDOR_GEM_DIR&quot;,
-  debug_env: &quot;KETTLE_DEV_DEBUG&quot;
-)
-</code></pre>
-
-<p>For a gem stored in a subdirectory of its repository, map its name to that<br>
-relative path. Other gems keep the default <code>&lt;root&gt;/&lt;gem-name&gt;</code> layout:</p>
-
-<pre class="code language-ruby"><code class="language-ruby">eval_nomono_gems(
-  gems: %w[structuredmerge-core],
-  prefix: &quot;STRUCTUREDMERGE_CORE&quot;,
-  path_env: &quot;STRUCTUREDMERGE_CORE_DEV&quot;,
-  root: %w[src my structuredmerge structuredmerge],
-  subdirs: {&quot;structuredmerge-core&quot; =&gt; &quot;packages/ruby&quot;}
-)
-</code></pre>
-
-<p>This is the pattern generated by <code>kettle-jem</code>: the Gemfile remains readable,<br>
-and nomono owns the path normalization for sibling repositories. When<br>
-<code>KETTLE_DEV_DEV=false</code> or is unset, the modular local override is skipped and<br>
-Bundler resolves released gems normally.</p>
-
-<p><code>nomono</code> uses an explicit <code>require "nomono/bundler"</code> loader instead of the<br>
-Bundler plugin DSL. Bundler plugins are installed extensions for Bundler<br>
-commands, source handlers, and lifecycle hooks; <code>nomono</code> only needs to install<br>
-Gemfile macros while Bundler is evaluating a Gemfile. The root Gemfile should<br>
-declare the compatible <code>nomono</code> version, and modular local Gemfiles should fail<br>
-normally if that loader is unavailable or incompatible.</p>
-
-<p><code>nomono</code> also avoids RubyGems plugin autoload hooks for this path. Those hooks<br>
-are appropriate for gems that must globally patch RubyGems or Bundler before<br>
-dependency resolution can work. Local sibling overrides do not need cold-boot<br>
-global patches: the root Gemfile installs <code>nomono</code>, and the ENV-gated modular<br>
-Gemfile explicitly loads the macros only when it needs them.</p>
 
 <h2 id="-security">🔐 Security</h2>
 
@@ -564,27 +577,16 @@ See <a href="LICENSE.md">LICENSE.md</a> for details.</p>
 
 </details>
 
-<h2 id="-a-request-for-help">🤑 A request for help</h2>
-
-<p>Maintainers have teeth and need to pay their dentists.<br>
-After getting laid off in an RIF in March, and encountering difficulty finding a new one,<br>
-I began spending most of my time building open source tools.<br>
-I’m hoping to be able to pay for my kids’ health insurance this month,<br>
-so if you value the work I am doing, I need your support.<br>
-Please consider sponsoring me or the project.</p>
-
-<p>To join the community or get help, use the RubyForum or Discord.</p>
-
-<p><a href="https://www.rubyforum.org/tag/kettle-dev"><img src="https://img.shields.io/discourse/topics?server=https%3A%2F%2Fwww.rubyforum.org&amp;style=for-the-badge&amp;logo=discourse&amp;label=Ruby%20Users%20Forum" alt="Ruby Users Forum"></a><br>
-<a href="https://discord.gg/3qme4XHNKN"><img src="https://img.shields.io/discord/1373797679469170758?style=for-the-badge&amp;logo=discord" alt="Live Chat on Discord"></a></p>
-
-<p>To say “thanks!” ☝️ Join the community or 👇️ send money.</p>
-
-<p><a href="https://opencollective.com/kettle-dev"><img src="https://img.shields.io/opencollective/all/kettle-dev?style=for-the-badge" alt="Sponsor kettle-dev/nomono on Open Source Collective"></a> 💌 <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling-blue?style=for-the-badge&amp;logo=github" alt="Sponsor me on GitHub Sponsors"></a> 💌 <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?style=for-the-badge&amp;logo=liberapay&amp;color=a51611" alt="Sponsor me on Liberapay"></a> 💌 <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=for-the-badge&amp;logo=paypal&amp;color=0A0A0A" alt="Donate on PayPal"></a></p>
-
 <h3 id="please-give-the-project-a-star--">Please give the project a star ⭐ ♥.</h3>
 
 <p>Many parts of this project are actively managed by a <a href="https://github.com/structuredmerge/structuredmerge-ruby/tree/main/gems/kettle-jem">kettle-jem</a> smart template utilizing <a href="https://structuredmerge.org">StructuredMerge.org</a> merge contracts.</p>
+
+<p>If this project helps you, please consider supporting the maintainer. This is not gated on the project’s license; it appears in every README:</p>
+
+<p><a href="https://opencollective.com/kettle-dev"><img src="https://img.shields.io/opencollective/all/kettle-dev?style=for-the-badge" alt="Sponsor kettle-dev/nomono on Open Source Collective"></a> 💌 <a href="https://github.com/sponsors/pboling"><img src="https://img.shields.io/badge/Sponsor_Me!-pboling-blue?style=for-the-badge&amp;logo=github" alt="Sponsor me on GitHub Sponsors"></a> 💌 <a href="https://liberapay.com/pboling/donate"><img src="https://img.shields.io/liberapay/goal/pboling.svg?style=for-the-badge&amp;logo=liberapay&amp;color=a51611" alt="Sponsor me on Liberapay"></a> 💌 <a href="https://www.paypal.com/paypalme/peterboling"><img src="https://img.shields.io/badge/donate-paypal-a51611.svg?style=for-the-badge&amp;logo=paypal&amp;color=0A0A0A" alt="Donate on PayPal"></a> 💌 <a href="https://www.buymeacoffee.com/pboling"><img src="https://img.shields.io/badge/buy_me_a_coffee-%E2%9C%93-a51611.svg?style=flat" alt="Buy me a coffee"></a> 💌 <a href="https://ko-fi.com/pboling"><img src="https://img.shields.io/badge/ko--fi-%E2%9C%93-a51611.svg?style=flat" alt="Donate at ko-fi.com"></a></p>
+
+<p>I use <a href="https://go.cloudroom.dev/u9f53f181a">Cloudroom</a>, an agentic AI coding environment, every day. It’s the first AI product that made me say “shut up and take my money.”<br>
+If you sign up with <a href="https://go.cloudroom.dev/u9f53f181a">my referral link</a>, I receive a share of your subscription for as long as you stay subscribed, at no extra cost to you.</p>
 
 <p>Thanks for RTFM. ☺️</p>
 

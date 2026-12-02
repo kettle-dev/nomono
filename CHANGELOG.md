@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.1.20] - 2026-12-02
+
+- TAG: [v1.1.20][1.1.20t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Added
+
 - Opt-in relative local gem paths (relative_paths: true, <PREFIX>_RELATIVE_PATHS, or NOMONO_RELATIVE_PATHS) so Gemfile.lock PATH remotes are stable across checkout locations and machines
 
 ### Changed
@@ -35,14 +54,6 @@ Please file a bug if you notice a violation of semantic versioning.
   - documentation (1)
   - other (2)
   - workflows (4)
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [1.1.19] - 2026-11-27
 
@@ -549,7 +560,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.19...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.20...HEAD
+[1.1.20]: https://github.com/kettle-dev/nomono/compare/v1.1.19...v1.1.20
+[1.1.20t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.20
 [1.1.19]: https://github.com/kettle-dev/nomono/compare/v1.1.18...v1.1.19
 [1.1.19t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.19
 [1.1.18]: https://github.com/kettle-dev/nomono/compare/v1.1.17...v1.1.18

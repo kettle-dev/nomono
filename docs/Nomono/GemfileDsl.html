@@ -184,9 +184,6 @@ them. A new dependency with no facts retains Bundler’s default &gt;= 0.</p>
       <pre class="lines">
 
 
-41
-42
-43
 44
 45
 46
@@ -220,10 +217,13 @@ them. A new dependency with no facts retains Bundler’s default &gt;= 0.</p>
 74
 75
 76
-77</pre>
+77
+78
+79
+80</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/nomono/dsl.rb', line 41</span>
+      <pre class="code"><span class="info file"># File 'lib/nomono/dsl.rb', line 44</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_eval_nomono_gems'>eval_nomono_gems</span><span class='lparen'>(</span><span class='label'>gems:</span><span class='comma'>,</span> <span class='label'>requirements:</span> <span class='lbrace'>{</span><span class='rbrace'>}</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span>
   <span class='comment'># Bundler&#39;s plugin scan evaluates the whole Gemfile with a plugins-only
@@ -284,12 +284,18 @@ them. A new dependency with no facts retains Bundler’s default &gt;= 0.</p>
 
 34
 35
-36</pre>
+36
+37
+38
+39</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/nomono/dsl.rb', line 34</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_nomono_gems'>nomono_gems</span><span class='lparen'>(</span><span class='label'>gems:</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span>
+  <span class='comment'># Relative paths are resolved by Bundler against the evaluating
+</span>  <span class='comment'># gemfile&#39;s directory (modular gemfiles evaluate from their own dir).
+</span>  <span class='id identifier rubyid_opts'>opts</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='label'>relative_to:</span> <span class='id identifier rubyid_gemfile_root'>gemfile_root</span><span class='rbrace'>}</span><span class='period'>.</span><span class='id identifier rubyid_merge'>merge</span><span class='lparen'>(</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='op'>!</span><span class='id identifier rubyid_opts'>opts</span><span class='period'>.</span><span class='id identifier rubyid_key?'>key?</span><span class='lparen'>(</span><span class='symbol'>:relative_to</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_respond_to?'>respond_to?</span><span class='lparen'>(</span><span class='symbol'>:gemfile_root</span><span class='comma'>,</span> <span class='kw'>true</span><span class='rparen'>)</span>
   <span class='const'><span class='object_link'><a href="../Nomono.html" title="Nomono (module)">Nomono</a></span></span><span class='period'>.</span><span class='id identifier rubyid_resolver'><span class='object_link'><a href="../Nomono.html#resolver-class_method" title="Nomono.resolver (method)">resolver</a></span></span><span class='period'>.</span><span class='id identifier rubyid_gems'>gems</span><span class='lparen'>(</span><span class='label'>gems:</span> <span class='id identifier rubyid_gems'>gems</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
