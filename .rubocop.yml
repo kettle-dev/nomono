@@ -1,4 +1,7 @@
 AllCops:
+  # Duel's configuration is a dotfile, which RuboCop skips unless included
+  Include:
+    - .duel.rb
   Exclude:
     - certs/**/*
     - checksums/**/*
@@ -28,6 +31,8 @@ plugins: rubocop-on-rbs
 inherit_mode:
   merge:
     - Exclude
+    # Merge Include too, so .duel.rb (a dotfile) is added to the defaults
+    - Include
 RBS:
   Enabled: true
 Layout/IndentationConsistency:
