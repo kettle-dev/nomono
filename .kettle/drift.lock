@@ -3,8 +3,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        87,
-        124
+        119,
+        156
       ]
     }
   ],
@@ -12,8 +12,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        31,
-        92
+        71,
+        124
       ]
     }
   ],
@@ -21,8 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        111,
-        190
+        143,
+        222
       ]
     }
   ],
@@ -30,9 +30,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        26,
-        88,
-        125
+        66,
+        120,
+        157
       ]
     }
   ],
@@ -40,8 +40,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        32,
-        93
+        72,
+        125
       ]
     }
   ],
@@ -49,9 +49,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        112,
-        131,
-        191
+        144,
+        163,
+        223
       ]
     }
   ],
@@ -59,9 +59,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        33,
-        94,
-        210
+        73,
+        126,
+        242
       ]
     }
   ],
@@ -69,8 +69,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        95,
-        211
+        127,
+        243
       ]
     }
   ],
@@ -83,12 +83,30 @@
       ]
     }
   ],
+  "eval_nomono_gems(\ngems: local_gems_to_eval,": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        111,
+        122
+      ]
+    }
+  ],
   "exec_cmd: \"kettle-test\"\nrubygems: latest": [
     {
       "file": ".github/workflows/current.yml",
       "lines": [
         44,
         50
+      ]
+    }
+  ],
+  "gems: local_gems_to_eval,\nrequirements: local_gem_requirements,": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        112,
+        123
       ]
     }
   ],
@@ -101,11 +119,56 @@
       ]
     }
   ],
+  "path_env: \"RUBOCOP_LTS_DEV\",\nvendored_gems_env: \"VENDORED_GEMS\",": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        115,
+        126
+      ]
+    }
+  ],
+  "prefix: \"RUBOCOP_LTS\",\npath_env: \"RUBOCOP_LTS_DEV\",": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        114,
+        125
+      ]
+    }
+  ],
+  "requirements: local_gem_requirements,\nprefix: \"RUBOCOP_LTS\",": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        113,
+        124
+      ]
+    }
+  ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
       "file": ".github/workflows/current.yml",
       "lines": [
         103,
+        127
+      ]
+    }
+  ],
+  "vendor_gem_dir_env: \"VENDOR_GEM_DIR\",\ndebug_env: \"RUBOCOP_LTS_DEBUG\",": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        117,
+        128
+      ]
+    }
+  ],
+  "vendored_gems_env: \"VENDORED_GEMS\",\nvendor_gem_dir_env: \"VENDOR_GEM_DIR\",": [
+    {
+      "file": "gemfiles/modular/style_local.gemfile",
+      "lines": [
+        116,
         127
       ]
     }
