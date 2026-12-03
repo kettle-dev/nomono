@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.1.21] - 2026-12-03
+
+- TAG: [v1.1.21][1.1.21t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 16 project files since the last release:
   - code and tests (1)
   - dependencies (8)
@@ -37,17 +54,11 @@ Please file a bug if you notice a violation of semantic versioning.
   characters by removing duplicate sections, a hardcoded local path, and
   IDE-specific tool names.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [1.1.20] - 2026-12-02
 
@@ -579,7 +590,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.20...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.21...HEAD
+[1.1.21]: https://github.com/kettle-dev/nomono/compare/v1.1.20...v1.1.21
+[1.1.21t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.21
 [1.1.20]: https://github.com/kettle-dev/nomono/compare/v1.1.19...v1.1.20
 [1.1.20t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.20
 [1.1.19]: https://github.com/kettle-dev/nomono/compare/v1.1.18...v1.1.19
