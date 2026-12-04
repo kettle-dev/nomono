@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.1.22] - 2026-12-03
+
+- TAG: [v1.1.22][1.1.22t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Added
+
 - kettle-jem-template-20261025-001 - Duel performance regression guards: the
   Perf workflow compares each pull request, each push to main, and, on a
   schedule, the last release, and `rake duel` compares local changes, with
@@ -37,14 +56,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
   Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
   (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [1.1.21] - 2026-12-03
 
@@ -606,7 +617,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.21...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.22...HEAD
+[1.1.22]: https://github.com/kettle-dev/nomono/compare/v1.1.21...v1.1.22
+[1.1.22t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.22
 [1.1.21]: https://github.com/kettle-dev/nomono/compare/v1.1.20...v1.1.21
 [1.1.21t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.21
 [1.1.20]: https://github.com/kettle-dev/nomono/compare/v1.1.19...v1.1.20
