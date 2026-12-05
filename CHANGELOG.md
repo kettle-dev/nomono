@@ -22,14 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 12 project files since the last release:
-  - code and tests (1)
-  - dependencies (9)
-  - other (2)
-
-- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
-  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
-
 ### Deprecated
 
 ### Removed
@@ -37,6 +29,23 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [1.1.23] - 2026-12-04
+
+- TAG: [v1.1.23][1.1.23t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 12 project files since the last release:
+  - code and tests (1)
+  - dependencies (9)
+  - other (2)
+
+- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
+  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
 ## [1.1.22] - 2026-12-04
 
@@ -625,7 +634,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.22...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.23...HEAD
+[1.1.23]: https://github.com/kettle-dev/nomono/compare/v1.1.22...v1.1.23
+[1.1.23t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.23
 [1.1.22]: https://github.com/kettle-dev/nomono/compare/v1.1.21...v1.1.22
 [1.1.22t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.22
 [1.1.21]: https://github.com/kettle-dev/nomono/compare/v1.1.20...v1.1.21
