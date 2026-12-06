@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.1.24] - 2026-12-06
+
+- TAG: [v1.1.24][1.1.24t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 27 project files since the last release:
   - code and tests (1)
   - dependencies (10)
@@ -30,14 +47,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [1.1.23] - 2026-12-04
 
@@ -643,7 +652,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.23...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.24...HEAD
+[1.1.24]: https://github.com/kettle-dev/nomono/compare/v1.1.23...v1.1.24
+[1.1.24t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.24
 [1.1.23]: https://github.com/kettle-dev/nomono/compare/v1.1.22...v1.1.23
 [1.1.23t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.23
 [1.1.22]: https://github.com/kettle-dev/nomono/compare/v1.1.21...v1.1.22
