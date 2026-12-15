@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.1.26] - 2026-12-15
+
+- TAG: [v1.1.26][1.1.26t]
+- COVERAGE: 97.22% -- 210/216 lines in 7 files
+- BRANCH COVERAGE: 87.10% -- 81/93 branches in 7 files
+- 27.78% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 14 project files since the last release:
   - code and tests (1)
   - dependencies (7)
@@ -29,10 +46,6 @@ Please file a bug if you notice a violation of semantic versioning.
   - other (4)
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -45,8 +58,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261213-001 - `.gitignore` no longer ignores the main `Gemfile.lock`: templating removes legacy `Gemfile.lock`, `/Gemfile.lock`, and `**/Gemfile.lock` rules, because the lockfile must be committed.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
-
-### Security
 
 ## [1.1.25] - 2026-12-12
 
@@ -715,7 +726,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - TAG: [v1.0.0][1.0.0t]
 - 12.50% documented
 
-[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.25...HEAD
+[Unreleased]: https://github.com/kettle-dev/nomono/compare/v1.1.26...HEAD
+[1.1.26]: https://github.com/kettle-dev/nomono/compare/v1.1.25...v1.1.26
+[1.1.26t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.26
 [1.1.25]: https://github.com/kettle-dev/nomono/compare/v1.1.24...v1.1.25
 [1.1.25t]: https://github.com/kettle-dev/nomono/releases/tag/v1.1.25
 [1.1.24]: https://github.com/kettle-dev/nomono/compare/v1.1.23...v1.1.24
