@@ -22,6 +22,10 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+- [kc] kettle-jem/template: updated 8 project files since the last release:
+  - code and tests (1)
+  - dependencies (7)
+
 ### Deprecated
 
 ### Removed
@@ -29,6 +33,8 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 - Resolver debug diagnostic (`Nomono gem_paths: ...`) now goes to stderr instead of stdout, so it can no longer leak into files generated from captured stdout (e.g. appraisal gemfiles from `appraisal generate`), which broke CI with "Undefined local variable or method 'Nomono'" (fixes #38)
+
+- kettle-jem-template-20261224-001 - Removed `gemfiles/modular/duel.gemfile` from the root `Gemfile` (keeping Duel in the `perf` appraisal / `gemfiles/perf.gemfile`) so Dependabot can resolve bundles on gems with `required_ruby_version` below Ruby 3.3.
 
 ### Security
 
