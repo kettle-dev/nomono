@@ -285,13 +285,22 @@ RSpec.describe Nomono::Resolver do
       end.to raise_error(Nomono::Error, %r{cannot be verified})
     end
 
-    it "prints resolved paths when debug mode is enabled" do
+    it "prints resolved paths to stderr when debug mode is enabled" do
       env["NOMONO_GEMS_DEV"] = "/workspace/my"
       env["KETTLE_DEV_DEBUG"] = "yes"
 
       expect do
         resolver.gems(gems: %w[kettle-dev])
-      end.to output(%r{Nomono gem_paths: \{"kettle-dev"\s*=>\s*"/workspace/my/kettle-dev"\}}).to_stdout
+      end.to output(%r{Nomono gem_paths: \{"kettle-dev"\s*=>\s*"/workspace/my/kettle-dev"\}}).to_stderr
+    end
+
+    it "keeps stdout clean when debug mode is enabled" do
+      env["NOMONO_GEMS_DEV"] = "/workspace/my"
+      env["KETTLE_DEV_DEBUG"] = "yes"
+
+      expect do
+        resolver.gems(gems: %w[kettle-dev])
+      end.not_to output.to_stdout
     end
 
     it "rejects invalid gem names" do

@@ -44,7 +44,9 @@ module Nomono
 
       debug_key = debug_env || "#{prefix}_DEBUG"
       if true_value?(fetch_with_fallback(debug_key, "false", "KETTLE_DEV_DEBUG"))
-        puts "Nomono gem_paths: #{gem_paths.inspect}"
+        # Diagnostics go to stderr: tools that generate files from captured
+        # stdout (e.g. `appraisal generate`) must never ingest this line.
+        warn "Nomono gem_paths: #{gem_paths.inspect}"
       end
 
       gem_paths
