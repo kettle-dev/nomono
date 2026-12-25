@@ -17,15 +17,6 @@
       ]
     }
   ],
-  "out != \"\" { print > out }\n' \"$bundle\"": [
-    {
-      "file": ".github/workflows/platforms.yml",
-      "lines": [
-        91,
-        120
-      ]
-    }
-  ],
   "path_env: \"RUBOCOP_LTS_DEV\",\nvendored_gems_env: \"VENDORED_GEMS\",": [
     {
       "file": "gemfiles/modular/style_local.gemfile",
@@ -50,15 +41,6 @@
       "lines": [
         114,
         125
-      ]
-    }
-  ],
-  "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
-    {
-      "file": ".github/workflows/platforms.yml",
-      "lines": [
-        99,
-        123
       ]
     }
   ],
